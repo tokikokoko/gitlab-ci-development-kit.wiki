@@ -88,8 +88,6 @@ root.stages = ["test", "build", "deploy"];
 
 const jobs = new Jobs();
 
-jobs.addJob("test-3", {});
-
 if (is_deploy) {
   jobs.addJob("build-hoge", {
     stage: "build",
