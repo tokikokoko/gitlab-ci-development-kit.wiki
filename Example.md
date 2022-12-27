@@ -88,27 +88,7 @@ root.stages = ["test", "build", "deploy"];
 
 const jobs = new Jobs();
 
-if (!is_deploy) {
-  jobs.addJob("test-1", {
-    image: {
-      name: "debian:11-slim",
-    },
-    script: [
-      `echo "hoge"`,
-    ],
-    stage: "test",
-  });
-  jobs.addJob("test-2", {
-    image: {
-      name: "debian:11-slim",
-    },
-    script: [
-      `echo "fuga1"`,
-      `echo "fuga2"`,
-    ],
-    stage: "test",
-  });
-}
+jobs.addJob("test-3", {});
 
 if (is_deploy) {
   jobs.addJob("build-hoge", {
@@ -133,6 +113,26 @@ if (is_deploy) {
       `sleep 10`,
       `echo "complete!"`,
     ],
+  });
+} else {
+  jobs.addJob("test-1", {
+    image: {
+      name: "debian:11-slim",
+    },
+    script: [
+      `echo "hoge"`,
+    ],
+    stage: "test",
+  });
+  jobs.addJob("test-2", {
+    image: {
+      name: "debian:11-slim",
+    },
+    script: [
+      `echo "fuga1"`,
+      `echo "fuga2"`,
+    ],
+    stage: "test",
   });
 }
 
