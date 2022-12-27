@@ -170,6 +170,6 @@ child-pipeline:
       - artifact: child.yml
         job: generate-config
   needs:
-    - job: generate-child
+    - job: generate-config
       artifacts: true
 ```
