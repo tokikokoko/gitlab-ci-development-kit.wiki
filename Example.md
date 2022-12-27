@@ -14,23 +14,23 @@ root.stages = ["test", "build", "deploy"];
 const jobs = new Jobs();
 
 jobs.addJob("test-1", {
-image: {
+  image: {
     name: "debian:11-slim",
-},
-script: [
+  },
+  script: [
     `echo "hoge"`,
-],
-stage: "test",
+  ],
+  stage: "test",
 });
 jobs.addJob("test-2", {
-image: {
+  image: {
     name: "debian:11-slim",
-},
-script: [
+  },
+  script: [
     `echo "fuga1"`,
     `echo "fuga2"`,
-],
-stage: "test",
+  ],
+  stage: "test",
 });
 
 root.jobs = jobs;
@@ -38,7 +38,7 @@ root.jobs = jobs;
 console.log(root.toYaml());
 
 if (path) {
-    await Deno.writeTextFile(path, root.toYaml());
+  await Deno.writeTextFile(path, root.toYaml());
 }
 ```
 
