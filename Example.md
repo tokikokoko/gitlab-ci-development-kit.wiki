@@ -152,7 +152,7 @@ stages:
   - build
   - test
 
-generate-child:
+generate-config:
   stage: build
   image:
     name: denoland/deno:latest
@@ -168,7 +168,7 @@ child-pipeline:
   trigger:
     include:
       - artifact: child.yml
-        job: generate-child
+        job: generate-config
   needs:
     - job: generate-child
       artifacts: true
